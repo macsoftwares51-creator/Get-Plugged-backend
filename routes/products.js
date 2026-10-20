@@ -43,10 +43,22 @@ router.delete("/:id", async(req,res)=>{
 // UPDATE ROUTE: Modify description text for an existing product item listing
 router.put("/:id", async (req, res) => {
   try {
-    const { description } = req.body;
+    const updates = {};
+    if (Object.prototype.hasOwnProperty.call(req.body, "description")) {
+      updates.description = req.body.description;
+    }
+    if (Object.prototype.hasOwnProperty.call(req.body, "category")) {
+      const category = String(req.body.category || "").trim();
+      if (!category) return res.status(400).json({ error: "Category is required" });
+      updates.category = category;
+    }
+    if (!Object.keys(updates).length) {
+      return res.status(400).json({ error: "No product fields supplied" });
+    }
+
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
-      { $set: { description: description } },
+      { $set: updates },
       { new: true }
     );
     if (!updatedProduct) return res.status(404).json({ error: "Item listing not found" });
