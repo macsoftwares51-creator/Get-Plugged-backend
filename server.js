@@ -84,7 +84,7 @@ app.post("/admin-login", (req, res) => {
 app.use("/products", productRoutes);
 
 app.get("/", (req, res) => {
-  res.send("ShopSphere API running");
+  res.send("Get Plugged API running");
 });
 
 /* ---------- SERVER ---------- */

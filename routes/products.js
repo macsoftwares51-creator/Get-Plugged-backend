@@ -8,8 +8,14 @@ const cloudinary = require("../config/cloudinary");
 const upload = multer({ dest: "uploads/" });
 
 router.get("/", async (req, res) => {
-  const products = await Product.find();
-  res.json(products);
+  try {
+    const products = await Product.find().lean();
+    res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
+    res.json(products);
+  } catch (error) {
+    console.error("Product catalog lookup failed", { code: error.code, message: error.message });
+    res.status(500).json({ error: "Unable to load products right now." });
+  }
 });
 
 router.post("/", upload.single("image"), async (req, res) => {

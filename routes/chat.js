@@ -11,14 +11,14 @@ router.post("/", async (req, res) => {
         const { message } = req.body;
 
         // 1. Fetch live product data from MongoDB so the AI knows your inventory
-        const liveProducts = await Product.find({}, "name price category description stock");
+        const liveProducts = await Product.find({}, "name price category description stock").lean();
         const productsContext = JSON.stringify(liveProducts);
 
         // 2. Define the AI's persona, policies, and product information
         const systemInstruction = `
-            You are "SphereBot", the official ultra-helpful AI shopping assistant for ShopSphere.
+            You are "PlugBot", the official ultra-helpful AI shopping assistant for Get Plugged.
             
-            ShopSphere Policies:
+            Get Plugged Policies:
             - Payment: Customers pay 9% upfront to confirm orders and 91% on delivery.
             - Delivery Rate Limits:
               - Orders under KES 1,000: Delivery fee is KES 200.
@@ -49,7 +49,7 @@ router.post("/", async (req, res) => {
 
     } catch (err) {
         console.error("AI Error:", err);
-        res.status(500).json({ error: "SphereBot is currently resting its brain." });
+        res.status(500).json({ error: "PlugBot is currently resting its brain." });
     }
 });
 
